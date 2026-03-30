@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Issue</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+        .container {
+            width: 40%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            margin-top: 50px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        h1 {
+            text-align: center;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Report an Issue</h1>
+
+    {% if error %}
+    <p style="color:red; text-align:center;">{{ error }}</p>
+{% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Issue Type</label>
+    <select name="issue_type" required>
+        <option value="">-- Select Issue --</option>
+        <option>Pothole</option>
+        <option>Water Leak</option>
+        <option>Electricity Fault</option>
+        <option>Garbage</option>
+    </select>
+
+    <label>Location</label>
+    <input type="text" name="location" id="locationInput" required>
+
+    <button type="button" onclick="getLocation()">
+        Use Current Location
+    </button>
+
+    <label>Description</label>
+    <textarea name="description" placeholder="Describe the issue" required></textarea>
+
+    <button type="button" onclick="generateDescription()">
+     Generate Description
+</button>
+
+    <label>Upload Photo</label>
+    <input type="file" name="photo" required>
+
+    <button type="submit">Submit Report</button>
+</form>
+
+    {% if ref %}
+        <div class="success">
+            <h3>Report Submitted Successfully!</h3>
+            <p>Your Reference ID: <strong>{{ ref }}</strong></p>
+            <a href="/track/">Track Issue</a>
+        </div>
+    {% endif %}
+
+    <br><br>
+<a href="/" style="text-decoration:none;">
+    <button>⬅ Back to Home</button>
+</a>
+</div>
+
+<script>
+function generateDescription() {
+    let issueType = document.querySelector("select[name='issue_type']").value;
+    let location = document.querySelector("input[name='location']").value;
+
+    if (!issueType || !location) {
+        alert("Please select issue type and location first!");
+        return;
+    }
+
+    let descriptionBox = document.querySelector("textarea[name='description']");
+
+    descriptionBox.value = "There is a " + issueType.toLowerCase() +
+        " reported at " + location +
+        ". This issue is affecting the community and requires urgent attention from the municipality.";
+}
+</script>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else {
+        alert("Geolocation not supported.");
+    }
+}
+
+function showPosition(position) {
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+
+    // Convert to real address using OpenStreetMap
+    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+    .then(response => response.json())
+    .then(data => {
+        let address = data.display_name;
+        document.getElementById("locationInput").value = address;
+    })
+    .catch(() => {
+        alert("Could not get address.");
+    });
+}
+
+function showError(error) {
+    alert("Please allow location access.");
+}
+</script>
+
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Issue</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+        }
+        .container {
+            width: 40%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            margin-top: 50px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: green;
+            color: white;
+            border: none;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Track Issue</h1>
+
+    {% if error %}
+    <p style="color:red; text-align:center;">{{ error }}</p>
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="ref" placeholder="Enter Reference ID">
+        <button type="submit">Track</button>
+    </form>
+
+    {% if issue %}
+        <h3>Issue Details</h3>
+        <p><b>Reference:</b> {{ issue.ref }}</p>
+        <p><b>Type:</b> {{ issue.issue_type }}</p>
+        <p><b>Location:</b> {{ issue.location }}</p>
+        <p><b>Status:</b> {{ issue.status }}</p>
+    {% elif not_found %}
+        <p class="error">Issue not found</p>
+    {% endif %}
+
+<a href="/" style="text-decoration:none;">
+    <button>Back to Home</button>
+</a>
+</div>
+
+</body>
+</html>
