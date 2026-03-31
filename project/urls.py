@@ -19,5 +19,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('service.urls')),   # connect your app
+    path('', include('service.urls')),
+    path('assistant/', include('assistant.urls')),
 ]

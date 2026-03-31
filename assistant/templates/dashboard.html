@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px;
+            display: inline-block;
+            width: 200px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div><strong>Community Tracker</strong></div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/report/">Report</a>
+        <a href="/track/">Track</a>
+        <a href="/assistant/">Assistant</a>
+        <a href="/dashboard/">Dashboard</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>System Dashboard</h1>
+
+    <div class="card">Total Issues<br><b>{{ total }}</b></div>
+    <div class="card">Open Issues<br><b>{{ open }}</b></div>
+    <div class="card">Resolved<br><b>{{ resolved }}</b></div>
+</div>
+
+</body>
+</html>

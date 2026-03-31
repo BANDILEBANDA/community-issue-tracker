@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .models import Issue
 import random
 
 # Temporary storage (fake database)
@@ -50,3 +51,14 @@ def track_issue(request):
         return render(request, 'track.html', {'not_found': True})
 
     return render(request, 'track.html')
+
+def dashboard(request):
+    total = Issue.objects.count()
+    pending = Issue.objects.filter(status="Pending").count()
+    resolved = Issue.objects.filter(status="Resolved").count()
+
+    return render(request, "dashboard.html", {
+        "total": total,
+        "pending": pending,
+        "resolved": resolved
+    })
